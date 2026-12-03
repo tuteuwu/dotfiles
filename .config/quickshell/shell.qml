@@ -4,33 +4,37 @@ import qs.bar
 import qs.menu
 
 Scope {
-  id: root
+	id: root
 
-  property bool menuVisible: false
+	property bool menuVisible: false
 
-  IpcHandler {
-    target: "menu"
+	IpcHandler {
+		target: "menu"
 
-    function toggle(): void {
-      root.menuVisible = !root.menuVisible
-    }
+		function toggle(): void {
+			root.menuVisible = !root.menuVisible
+		}
 
-    function open(): void {
-      root.menuVisible = true
-    }
+		function open(): void {
+			root.menuVisible = true
+		}	
 
-    function close(): void {
-      root.menuVisible = false
-    }
-  }
+		function close(): void {
+			root.menuVisible = false
+		}
+	}
 
-  Variants {
-    model: Quickshell.screens
+	Variants {
+		model: Quickshell.screens
 
-    Bar {}
-  }
+		Bar { }
+  	}
 
-  MainMenu {
-    deployed: root.menuVisible
-  }
+  	PowerMenu {
+		deployed: root.menuVisible
+		onCloseRequested: {
+            root.menuVisible = false
+        }
+  	}
+
 }

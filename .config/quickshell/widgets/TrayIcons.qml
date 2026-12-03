@@ -1,11 +1,11 @@
 import Quickshell
 import QtQuick
 import Quickshell.Services.SystemTray
-import "../../themes"
-Rectangle {
-	id: trayRoot
+import "../themes"
+
+Item {
+	id: root
 	anchors.fill: parent
-	color: "Transparent"
 
 	Row {
 		id: trayRow

@@ -20,7 +20,7 @@ hl.monitor({
 -------------------
 hl.on("hyprland.start", function()
 	hl.exec_cmd(terminal)
-	hl.exec_cmd("dunst & nm-applet & hyprpaper")
+	hl.exec_cmd("mako & nm-applet & swaybg")
 	hl.exec_cmd("quickshell")
 	hl.exec_cmd("systemctl --user start opentabletdriver")
 end)
@@ -41,8 +41,8 @@ hl.env("XDG_DATA_DIRS", "/var/lib/flatpak/exports/share:/usr/local/share:/usr/sh
 -----------------------
 hl.config({
 	general = {
-		gaps_in = 0,
-		gaps_out = 0,
+		gaps_in = 4,
+		gaps_out = 8,
 		border_size = 2,
 		col = {
 			active_border = colors.accent0,
@@ -58,7 +58,7 @@ hl.config({
 		},
 	},
 	decoration = {
-		rounding = 0,
+		rounding = 4,
 		rounding_power = 2,
 
 		active_opacity = 1.0,
