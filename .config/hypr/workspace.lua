@@ -12,7 +12,7 @@ hl.workspace_rule({ workspace = "4", layout = "scrolling", persistent = true, })
 hl.workspace_rule({ workspace = "5", layout = "scrolling", persistent = true, })
 hl.workspace_rule({ workspace = "6", layout = "master",    persistent = true, })
 hl.workspace_rule({ workspace = "7", layout = "dwindle",   persistent = true, })
-hl.workspace_rule({ workspace = "8", layout = "dwindle",   persistent = true, monitor = monitors[2].name , default = true })
+hl.workspace_rule({ workspace = "8", layout = "dwindle",   persistent = true, monitor = monitors[2] and monitors[2].name or nil, default = true })
 
 
 hl.config({

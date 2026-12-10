@@ -6,7 +6,7 @@ prompt = Type Here! >w<
 orientation    = vertical
 content_halign = center
 halign         = center
-valign         = center
+valign         = start
 
 show_icons=false
 gtk_dark=true
@@ -15,6 +15,7 @@ allow_markup=true
 
 sort_order=alphabetical
 matching=fuzzy
+ignore_metadata=true
 
 key_expand=Tab
 key_exit=Escape

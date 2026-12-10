@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import Quickshell.Services.Pipewire
 import "../themes"
 import "../widgets"
 
@@ -19,21 +20,33 @@ PopupWindow {
 
     color: "Transparent"
     
-    deployed: mouseArea.containsMouse
+    deployed: boxHover.hovered
     mask: Region { item: box }
     
     Rectangle {
         id: box
+
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
 
         width: deployed ? 512 : 256
         height: deployed ? 512 : 32
 
+        Behavior on width { NumberAnimation {
+            duration: Ui.animationSpeed0; easing.type: animationEasing0
+        } }
+        Behavior on height { NumberAnimation {
+            duration: Ui.animationSpeed0; easing.type: animationEasing0
+        } }
+
         bottomLeftRadius: Ui.radius
         bottomRightRadius: Ui.radius
 
         color: Colors.base1
+
+        HoverHandler {
+            id: boxHover
+        }
 
         MouseArea {
             id: mouseArea
@@ -52,6 +65,7 @@ PopupWindow {
         }
 
         Item {
+            clip: true
             anchors {
                 top: topClock.bottom
                 right: parent.right
@@ -71,6 +85,7 @@ PopupWindow {
                 color: Colors.base0
                 Item {
                     id: chillZone
+
                     anchors {
                         left: parent.left
                         right: parent.right
@@ -105,7 +120,8 @@ PopupWindow {
                                 left: vline0.right
                                 top: parent.top
                                 bottom: parent.bottom
-                                margins: Ui.margins1
+                                leftMargin: Ui.margins2
+                                rightMargin: Ui.margins2
                             }
                             Welcome { }
                         }
@@ -123,7 +139,55 @@ PopupWindow {
                         ShortSystem { }
                     }
                 }
-                HorizontalLine { anchors.top: chillZone.bottom; anchors.topMargin: Ui.margins2}
+                HorizontalLine { id: topSeparator; anchors.top: chillZone.bottom; anchors.margins: Ui.margins2 }
+                Item {
+                    id: volumeZone
+
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                        top: topSeparator.bottom
+                        leftMargin: Ui.margins2
+                        rightMargin: Ui.margins2
+                    }
+                    height: 128
+
+                    Item {
+                        anchors.fill: parent
+                        Item {
+                            anchors {
+                                left: parent.left
+                                right: parent.right
+                                top: parent.top
+                                margins: Ui.margins1
+                            }
+                            height: 64
+                            VolumeSlider {
+                                id: audioInputSlider
+                                device: Pipewire.defaultAudioSink
+                                icon: "󰋋"
+                                iconMuted: "󰟎"
+                            }
+                        }
+                        Item {
+                            anchors {
+                                left: parent.left
+                                right: parent.right
+                                bottom: parent.bottom
+                                margins: Ui.margins1
+                            }
+                            height: 64
+                            VolumeSlider {
+                                id: audioOutputSlider
+                                device: Pipewire.defaultAudioSource
+                                icon: "󰍬"
+                                iconMuted: "󰍭"
+                            }
+                        }
+                        
+                    }
+                }
+                HorizontalLine { id: midSeparator; anchors.top: volumeZone.bottom; anchors.margins: Ui.margins2; anchors.topMargin: 0 }
             }
         }
 

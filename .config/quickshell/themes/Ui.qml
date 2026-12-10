@@ -15,6 +15,6 @@ Singleton {
     property int animationSpeed0: 100
     property int animationSpeed1: 250
     property int animationSpeed3: 500
-    property var animationEasing0: Easing.OutCirc
+    property var animationEasing0: Easing.Linear
     property var animationEasing1: Easing.OutCirc
 }

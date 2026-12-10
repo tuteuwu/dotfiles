@@ -55,9 +55,8 @@ Item {
 
     
     Text {
-        anchors.left: parent.left
+        anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: Ui.margins2
 
         color: Colors.text
         font.family: Fonts.text
@@ -67,7 +66,7 @@ Item {
         text: distro + " - \n" + shell + " - \n" + wm + " - 󰨇\n" + uptime + " - 󰔟\n"
     }
     Text {
-        anchors.left: parent.left
+        anchors.right: parent.right
         anchors.bottom: parent.bottom
 
         color: Colors.text
@@ -75,6 +74,6 @@ Item {
         font.pixelSize: Fonts.size1
         horizontalAlignment: Text.AlignRight
         
-        text: "host "
+        text: host
     }
 }

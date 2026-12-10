@@ -17,12 +17,13 @@ Item {
             onRead: data => day = data.trim()
         }
     }
+
+    
     Text {
         id: welcome
         anchors {
             top: parent.top
             horizontalCenter: parent.horizontalCenter
-            topMargin: Ui.margins0
         }
 
         color: Colors.text
@@ -36,7 +37,6 @@ Item {
     Text {
         anchors.left: parent.left
         anchors.top: welcome.bottom
-        anchors.margins: Ui.margins0
 
         color: Colors.text
         font.family: Fonts.text
@@ -47,7 +47,6 @@ Item {
     Text {
         anchors.left: parent.left
         anchors.bottom: parent.bottom
-        anchors.margins: Ui.margins0
 
         color: Colors.text
         font.family: Fonts.text
