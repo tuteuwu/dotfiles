@@ -12,7 +12,7 @@ Item {
         command: ["date", "+%H:%M"]
         running: true
         stdout: StdioCollector {
-            onStreamFinished: clock.text = this.text
+            onStreamFinished: clock.text = Fonts.toArabicNumerals(this.text)
         }
     }
     Text {
@@ -20,7 +20,7 @@ Item {
         anchors.centerIn: parent
         color: Colors.text
         font.pixelSize: Fonts.size2
-        font.family: Fonts.text
+        font.family: Fonts.arab
     
         Timer {
             interval: 500

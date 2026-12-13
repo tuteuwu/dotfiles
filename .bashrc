@@ -8,5 +8,5 @@
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias emacs='emacs -nw'
-alias config="'git --git-dir=$HOME/.cfg/ --work-tree=$HOME'"
+alias config='git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 PS1='[\W]\$ '
