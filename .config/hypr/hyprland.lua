@@ -101,7 +101,7 @@ hl.config({
 		force_default_wallpaper = 2,
 		disable_hyprland_logo = false,
 		disable_splash_rendering = false,
-		font_family = "IBM Plex Mono",
+		font_family = font,
 		middle_click_paste = false,
 	},
 	ecosystem = {

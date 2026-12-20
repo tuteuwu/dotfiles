@@ -22,50 +22,42 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
-hl.bind(mainMod .. " + SHIFT + " .. " + left",  hl.dsp.window.move({ direction = "left", group_aware = false }))
-hl.bind(mainMod .. " + SHIFT + " .. " + right", hl.dsp.window.move({ direction = "right", group_aware = false  }))
-hl.bind(mainMod .. " + SHIFT + " .. " + up",    hl.dsp.window.move({ direction = "up", group_aware = false  }))
-hl.bind(mainMod .. " + SHIFT + " .. " + down",  hl.dsp.window.move({ direction = "down", group_aware = false  }))
+hl.bind(mainMod .. " + SHIFT" .. " + left",  hl.dsp.window.move({ direction = "left", group_aware = false }))
+hl.bind(mainMod .. " + SHIFT" .. " + right", hl.dsp.window.move({ direction = "right", group_aware = false  }))
+hl.bind(mainMod .. " + SHIFT" .. " + up",    hl.dsp.window.move({ direction = "up", group_aware = false  }))
+hl.bind(mainMod .. " + SHIFT" .. " + down",  hl.dsp.window.move({ direction = "down", group_aware = false  }))
 
-hl.bind(mainMod .. " + ALT + " .. " + left",  hl.dsp.window.swap({ direction = "left" }))
-hl.bind(mainMod .. " + ALT + " .. " + right", hl.dsp.window.swap({ direction = "right" }))
-hl.bind(mainMod .. " + ALT + " .. " + up",    hl.dsp.window.swap({ direction = "up" }))
-hl.bind(mainMod .. " + ALT + " .. " + down",  hl.dsp.window.swap({ direction = "down" }))
+hl.bind(mainMod .. " + ALT" .. " + left",  hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mainMod .. " + ALT" .. " + right", hl.dsp.window.swap({ direction = "right" }))
+hl.bind(mainMod .. " + ALT" .. " + up",    hl.dsp.window.swap({ direction = "up" }))
+hl.bind(mainMod .. " + ALT" .. " + down",  hl.dsp.window.swap({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-8]
 -- Move active window to a workspace with mainMod + SHIFT + [0-8]
 -- Discrete Move active window to a workspace with mainMod + ALT + [0-8]
-hl.bind(mainMod .. " + " .. "1",             hl.dsp.focus({ workspace = 1, on_current_monitor = true }))
-hl.bind(mainMod .. " + SHIFT + " .. "1",     hl.dsp.window.move({ workspace = 1, follow = true }))
-hl.bind(mainMod .. " + ALT + " .. "1",       hl.dsp.window.move({ workspace = 1, follow = false }))
 
-hl.bind(mainMod .. " + " .. "2",             hl.dsp.focus({ workspace = 2, on_current_monitor = true }))
-hl.bind(mainMod .. " + SHIFT + " .. "2",     hl.dsp.window.move({ workspace = 2, follow = true }))
-hl.bind(mainMod .. " + ALT + " .. "2",       hl.dsp.window.move({ workspace = 2, follow = false }))
+local workspaces = {
+    { key = "1", workspace = 1 },
+    { key = "2", workspace = 2 },
+    { key = "3", workspace = 3 },
+    { key = "4", workspace = 4 },
+    { key = "7", workspace = 5 },
+    { key = "8", workspace = 6 },
+    { key = "9", workspace = 7 },
+    { key = "0", workspace = 8 },
+}
 
-hl.bind(mainMod .. " + " .. "3",             hl.dsp.focus({ workspace = 3, on_current_monitor = true }))
-hl.bind(mainMod .. " + SHIFT + " .. "3",     hl.dsp.window.move({ workspace = 3, follow = true }))
-hl.bind(mainMod .. " + ALT + " .. "3",       hl.dsp.window.move({ workspace = 3, follow = false }))
+for i = 1, #workspaces do
 
-hl.bind(mainMod .. " + " .. "4",             hl.dsp.focus({ workspace = 4, on_current_monitor = true }))
-hl.bind(mainMod .. " + SHIFT + " .. "4",     hl.dsp.window.move({ workspace = 4, follow = true }))
-hl.bind(mainMod .. " + ALT + " .. "4",       hl.dsp.window.move({ workspace = 4, follow = false }))
+    hl.bind(mainMod .. " + " .. workspaces[i].key,
+        hl.dsp.focus({ workspace = workspaces[i].workspace, on_current_monitor = true }))
 
-hl.bind(mainMod .. " + " .. "7",             hl.dsp.focus({ workspace = 5, on_current_monitor = true }))
-hl.bind(mainMod .. " + SHIFT + " .. "7",     hl.dsp.window.move({ workspace = 5, follow = true }))
-hl.bind(mainMod .. " + ALT + " .. "7",       hl.dsp.window.move({ workspace = 5, follow = false }))
+    hl.bind(mainMod .. " + SHIFT + " .. workspaces[i].key,
+        hl.dsp.window.move({ workspace = workspaces[i].workspace, follow = true }))
 
-hl.bind(mainMod .. " + " .. "8",             hl.dsp.focus({ workspace = 6, on_current_monitor = true }))
-hl.bind(mainMod .. " + SHIFT + " .. "8",     hl.dsp.window.move({ workspace = 6, follow = true }))
-hl.bind(mainMod .. " + ALT + " .. "8",       hl.dsp.window.move({ workspace = 6, follow = false }))
-
-hl.bind(mainMod .. " + " .. "9",             hl.dsp.focus({ workspace = 7, on_current_monitor = true }))
-hl.bind(mainMod .. " + SHIFT + " .. "9",     hl.dsp.window.move({ workspace = 7, follow = true }))
-hl.bind(mainMod .. " + ALT + " .. "9",       hl.dsp.window.move({ workspace = 7, follow = false }))
-
-hl.bind(mainMod .. " + " .. "0",             hl.dsp.focus({ workspace = 8, on_current_monitor = true }))
-hl.bind(mainMod .. " + SHIFT + " .. "0",     hl.dsp.window.move({ workspace = 8, follow = true }))
-hl.bind(mainMod .. " + ALT + " .. "0",       hl.dsp.window.move({ workspace = 8, follow = false }))
+    hl.bind(mainMod .. " + ALT + " .. workspaces[i].key,
+        hl.dsp.window.move({ workspace = workspaces[i].workspace, follow = false }))
+end
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
@@ -86,7 +78,7 @@ hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 
--- Shotcuts
+-- Shortcuts
 
 hl.bind(mainMod .. " + F1", hl.dsp.pass({ window = [[class:com\.obsproject\.Studio]] }))
 
