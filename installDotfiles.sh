@@ -1,6 +1,6 @@
 #!/bin/bash
 
-sudo pacman -S --needed git hyprland xdg-desktop-portal-hyprland khyprpolkitagent hyprcursor kitty dolphin wofi ttf-ibm-plex ttf-nerd-fonts-symbols-mono mako swaybg
+sudo pacman -S --needed git hyprland xdg-desktop-portal-hyprland hyprpolkitagent hyprcursor kitty dolphin wofi ttf-ibm-plex ttf-nerd-fonts-symbols-mono mako swaybg
 
 yay -S --needed hyprshot hyprpicker
 
