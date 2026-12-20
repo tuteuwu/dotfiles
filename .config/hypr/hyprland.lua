@@ -20,7 +20,7 @@ hl.monitor({
 -------------------
 hl.on("hyprland.start", function()
 	hl.exec_cmd(terminal)
-	hl.exec_cmd("mako & nm-applet & swaybg")
+	hl.exec_cmd("mako & nm-applet")
 	hl.exec_cmd("quickshell")
 	hl.exec_cmd("systemctl --user start opentabletdriver")
 end)
@@ -118,6 +118,6 @@ hl.on("hyprland.start", function()
 	if wallpaper == nil or wallpaper == "" then
     	hl.exec_cmd("swaybg -c " .. colors.surface0)
 	else
-    	hl.exec_cmd("swaybg -c " .. colors.surface0 .. " -i " .. wallpaper .. " -m fill")
+    	hl.exec_cmd("swaybg -c \"" .. colors.surface0 .. "\" -i " .. wallpaper .. " -m fill")
 	end
 end)
