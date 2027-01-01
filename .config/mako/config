@@ -1,0 +1,14 @@
+max-history=5
+sort=+time
+
+ignore-timeout=1
+default-timeout=10000
+
+font=IBM Plex Mono
+background-color=#282828
+text-color=#EBDBB2
+width=512
+height=128
+border-size=2
+border-color=#458588
+
